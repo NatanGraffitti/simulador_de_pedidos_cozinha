@@ -5,6 +5,10 @@ from cozinha.utils.utils import Utils
 
 
 class Programa:
+    """
+    Instancia um objeto da classe Programa que desmontra em terminal os comandos a serem utilizados ao rodar o sistema.
+    Limpa o terminal a cada "rodagem", obtem os valores e valida se e correta ou sai do sistema.
+    """
     CMD_SAIR = 'S'
     CMD_EXECUTAR = 'E'
     CMD_PEDIDO_PRIORITARIO = 'P'
@@ -33,6 +37,11 @@ class Programa:
             elif comando == self.CMD_PEDIDO_PRIORITARIO:
                 duracao = self.obter_duracao_pedido()
                 restaurante.novo_pedido(PedidoPrioritario(duracao))
+            elif comando == self.CMD_SAIR:
+                restaurante.impressao_final()
+                restaurante.impressao_final2()
+                self.finaliza_sistema()
+                break
 
     def obter_int_value(self, msg: str) -> int:
         while True:
@@ -54,6 +63,10 @@ class Programa:
     def obter_duracao_pedido(self) -> int:
         return self.obter_int_value('Digite a duração do pedido: ')
 
+    def finaliza_sistema(self)-> None:
+        print ("\n Sistema finalizado...")
+        exit(0)
+
     def obter_acao(self) -> str:
         print('\n')
         while True:
@@ -68,3 +81,4 @@ class Programa:
                 print('Comando inválido, tente novamente')
             else:
                 return comando
+
